@@ -8,7 +8,7 @@ const client = new OpenAI({
 });
 
 const MODEL =
-  process.env.OPENROUTER_MODEL || "x-ai/grok-4.1-fast:free";
+  process.env.OPENROUTER_MODEL || "nvidia/nemotron-3-ultra-550b-a55b:free";
 
 type TripPlanRequest = {
   origin: string;
