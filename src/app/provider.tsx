@@ -6,6 +6,7 @@ import Header from "./components/header";
 import { useUser } from "@clerk/nextjs";
 import { createOrUpdateUser } from "./actions/user";
 import { UserDetailContext } from "../../context/UserDetailContext";
+import { usePathname } from "next/navigation";
 
 function Provider({
   children,
@@ -14,6 +15,7 @@ function Provider({
 }>) {
   const { user, isLoaded, isSignedIn } = useUser();
   const [userDetail, setUserDetail] = useState<any>("");
+  const pathname = usePathname();
 
   const checkUser = useCallback(async () => {
     if (!user) return;
@@ -38,12 +40,14 @@ function Provider({
     }
   }, [isLoaded, isSignedIn, user, checkUser]);
 
-  if (!isLoaded) {
+  const isPublicPage = pathname === "/" || pathname === "/about" || pathname?.startsWith("/view-trip");
+
+  if (!isLoaded && !isPublicPage) {
     return (
       <div>
         <Header />
-        <div className="min-h-screen flex items-center justify-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-gray-900" />
+        <div className="min-h-screen flex items-center justify-center bg-neutral-50 dark:bg-neutral-950">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-neutral-900 dark:border-white" />
         </div>
       </div>
     );
